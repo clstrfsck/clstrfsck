@@ -1,8 +1,33 @@
 :root {
-  --background: #000800;
-  --foreground: #cfc;
-  --accent: lime;
-  --font-size: 1rem;
-  --line-height: 1.45em;
+  --background: #111714;
+  --foreground: #a4bda6;
+  --accent: #5fcb6a;
+  --font-size: 1.06rem;
+  --line-height: 1.6;
   --radius: 0;
+  --comment: color-mix(in srgb, var(--foreground) 60%, transparent);
+}
+
+.post-meta {
+  color: color-mix(in srgb, var(--foreground) 75%, transparent);
+}
+
+/* Allow line-numbered code blocks to size to content between 640px and 920px */
+.highlight .chroma .lntable {
+  width: auto;
+  min-width: 100%;
+}
+
+.highlight .chroma .lntd {
+  width: auto;
+}
+
+.highlight .chroma .lntd:first-child {
+  width: 1%;
+}
+
+@media (max-width: 684px) {
+  :root {
+    --font-size: 1rem;
+  }
 }
