@@ -83,9 +83,9 @@ into in 2026.
 ### 2. No heuristic / A\* support in built-in search (Day 10)
 
 `bfs`, `bfs_from`, and `dijkstra` are built into the standard library, but
-`astar` is not.  On [Day 10](../aoc-2026-day-10/) Part 2, pruning the joint
-3-to-4-robot broadcast state space forced me to encode A\* inside `dijkstra`
-using Johnson-style potential reweighting:
+`astar` is not.  On [Day 10](../aoc-2026-day-10/) Part 2, pruning the joint multi-robot
+broadcast state space forced me to encode A\* inside `dijkstra` using
+Johnson-style potential reweighting:
 
 ```tinsel
 furthest(start) + dijkstra(start, next, goal: furthest(_) == 0).0
