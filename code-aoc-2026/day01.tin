@@ -1,0 +1,6 @@
+day 2026.1
+
+by_count = input.ints.counts.items.sort_by(.1)
+
+part1 = by_count[-3..].map(.0).product
+part2 = by_count[..<3].map(.0).product

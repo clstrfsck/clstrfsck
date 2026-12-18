@@ -1,0 +1,15 @@
+day 2026.5
+
+buttons = [b for "[{b}]" in input.words]
+
+press(v, "oct") = int(str(v, 8))
+press(v, "bksp") = v / 10
+press(v, "*{a:int}") = v * a
+press(v, "/{a:int}") = v / a
+press(v, "{a}->{b}") = int(str(v).replace(a, b))
+press(v, "{a:int}") = int("{v}{a}")
+
+next(v) = buttons.map(press(v, _))
+
+part1 = iterate({0}, s => s | set(s.map(next).flatten), times: 3).sum
+part2 = bfs(0, v => next(v).filter(_ < 10000)).keys.sum

@@ -1,0 +1,8 @@
+day 2026.2
+
+program = [0] ++ input.trim.chars.map("roygbv".index(_))
+step(from, to) = (to - from - 1) % 6 + 1
+distance(stops) = stops.pairs.map(step).sum
+
+part1 = distance(program)
+part2 = distance(program.sort_by(-_ % 6))

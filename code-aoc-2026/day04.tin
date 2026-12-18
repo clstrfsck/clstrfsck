@@ -1,0 +1,15 @@
+day 2026.4
+
+cost(code) = (1..code.len).first(fits)
+  where
+    known = [(i, c) for (i, c) in code.enumerate if c != '?']
+    fits(p) = loop(known, {})
+      where
+        loop([], _) = true
+        loop([(i, c), ..rest], seen) = match seen.get(i % p)
+          none => loop(rest, seen.set(i % p, c))
+          d when d == c => loop(rest, seen)
+          _ => false
+
+part1 = input.lines.map(cost).sum
+part2 = cost(input.lines.join)

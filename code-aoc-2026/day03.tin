@@ -1,0 +1,8 @@
+day 2026.3
+
+t = input.grid.where('#')
+sq = [b - a for (a, b) in t.combos(2) let c = cw(b - a) 
+      if a + c in t and b + c in t]
+
+part1 = sq.count(_.1 == 0)
+part2 = sq.len / 2

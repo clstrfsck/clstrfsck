@@ -1,3 +1,7 @@
 {{ $file := .Get "file" | readFile }}
 {{ $lang := .Get "language" }}
-{{ (print "```" $lang " {linenos=true}\n" $file "\n```") | safeHTML }}
+{{ if eq $lang "tinsel" }}
+  {{ partial "highlight-tinsel.html" $file }}
+{{ else }}
+  {{ (print "```" $lang " {linenos=true}\n" $file "\n```") | safeHTML }}
+{{ end }}

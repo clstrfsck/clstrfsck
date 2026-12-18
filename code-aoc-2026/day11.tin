@@ -1,0 +1,21 @@
+day 2026.11
+
+step(acc, "{op} if acc < {y:int}") = if acc < y then step(acc, op) else acc
+step(acc, "{op} if acc > {y:int}") = if acc > y then step(acc, op) else acc
+step(acc, "acc = acc + {x:int}") = acc + x
+step(acc, "acc = {x:int} - acc") = x - acc
+
+run(acc) = input.lines.fold(acc, step)
+
+part1 = run(2026)
+
+undo(s, "acc = acc + {x:int}") = rangeset(s.ranges.map(r => r.min - x..r.max - x))
+undo(s, "acc = {x:int} - acc") = rangeset(s.ranges.map(r => x - r.max..x - r.min))
+
+holds(s, '<', y) = rangeset(s.ranges.map(r => r.min..min(r.max, y - 1)))
+holds(s, '>', y) = rangeset(s.ranges.map(r => max(r.min, y + 1)..r.max))
+
+before(s, "{op} if acc {c:char} {y:int}") = holds(undo(s, op), c, y) | (s - holds(s, c, y))
+before(s, op) = undo(s, op)
+
+part2 = input.lines.reverse.fold(rangeset([2026]), before).len

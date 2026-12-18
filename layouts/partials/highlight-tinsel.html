@@ -1,0 +1,167 @@
+{{- $raw := . -}}
+{{- $linenos := true -}}
+{{- if reflect.IsMap . -}}
+  {{- $raw = .code -}}
+  {{- $linenos = default false .linenos -}}
+{{- end -}}
+{{- $src := strings.TrimRight "\n" (replace $raw "\r\n" "\n") -}}
+
+{{- $keywords := slice "if" "then" "else" "match" "when" "where" "for" "let" "in" -}}
+{{- $itemKeywords := slice "day" "quest" "answers" "example" "test" "test_error" "include" "with" -}}
+{{- $wordOps := slice "and" "or" "not" "xor" -}}
+{{- $langConsts := slice "true" "false" "none" "inf" -}}
+{{- $dirConsts := slice "N" "E" "S" "W" "DIRS4" "DIRS8" -}}
+{{- $types := slice "int" "bool" "char" "str" "none" "tuple" "list" "set" "map" "range" "rangeset" "grid" "function" "word" -}}
+
+{{- /* Tokenize the entire source in one left-to-right pass */ -}}
+{{- $tokRe := `"""[\s\S]*?"""|#[^\n]*|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])'|@(?:memo|nomemo)\b|\b(?:0x[0-9A-Fa-f_]+|0b[01_]+|0o[0-7_]+|\d[\d_]*)\b|[A-Za-z_][A-Za-z0-9_]*|=>|\.\.<|\.\.|\?\?|\*\*|\+\+|<<|>>|\.(?:==|!=|<=|>=|<|>)|==|!=|<=|>=|[-+*/%<>=&|~]|[()\[\]{},.:]|[ \t]+|\n|[\s\S]` -}}
+{{- $tokens := findRE $tokRe $src -1 -}}
+{{- $nToks := len $tokens -}}
+
+{{- $lines := slice -}}
+{{- $cur := "" -}}
+{{- $atLineStart := true -}}
+{{- $prevNonSpace := "" -}}
+
+{{- range $idx, $tok := $tokens -}}
+  {{- $nextTok := "" -}}
+  {{- if lt (add $idx 1) $nToks -}}
+    {{- $nextTok = index $tokens (add $idx 1) -}}
+  {{- end -}}
+
+  {{- if eq $tok "\n" -}}
+    {{- $lines = $lines | append $cur -}}
+    {{- $cur = "" -}}
+    {{- $atLineStart = true -}}
+    {{- $prevNonSpace = "" -}}
+
+  {{- else if hasPrefix $tok `"""` -}}
+    {{- /* Multi-line triple-quoted string with {name} / {name:type} captures */ -}}
+    {{- $parts := split $tok "\n" -}}
+    {{- range $pi, $part := $parts -}}
+      {{- if gt $pi 0 -}}
+        {{- $lines = $lines | append $cur -}}
+        {{- $cur = "" -}}
+      {{- end -}}
+      {{- $strPieces := findRE `\{\{|\}\}|\{[A-Za-z_][A-Za-z0-9_]*(?::[a-z]+)?\}|[^\{]+|\{` $part -1 -}}
+      {{- range $sp := $strPieces -}}
+        {{- if or (eq $sp "{{") (eq $sp "}}") -}}
+          {{- $cur = printf `%s<span class="se">%s</span>` $cur (htmlEscape $sp) -}}
+        {{- else if and (hasPrefix $sp "{") (hasSuffix $sp "}") -}}
+          {{- $inner := strings.TrimSuffix "}" (strings.TrimPrefix "{" $sp) -}}
+          {{- if strings.Contains $inner ":" -}}
+            {{- $kv := split $inner ":" -}}
+            {{- $cur = printf `%s<span class="si">{</span><span class="n">%s</span><span class="p">:</span><span class="kt">%s</span><span class="si">}</span>` $cur (htmlEscape (index $kv 0)) (htmlEscape (index $kv 1)) -}}
+          {{- else -}}
+            {{- $cur = printf `%s<span class="si">{</span><span class="n">%s</span><span class="si">}</span>` $cur (htmlEscape $inner) -}}
+          {{- end -}}
+        {{- else -}}
+          {{- $cur = printf `%s<span class="s2">%s</span>` $cur (htmlEscape $sp) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $atLineStart = false -}}
+    {{- $prevNonSpace = $tok -}}
+
+  {{- else if hasPrefix $tok "#" -}}
+    {{- $cur = printf `%s<span class="c1">%s</span>` $cur (htmlEscape $tok) -}}
+    {{- $atLineStart = false -}}
+
+  {{- else if hasPrefix $tok `"` -}}
+    {{- /* Double-quoted string with escapes and {name} / {name:type} interpolations */ -}}
+    {{- $strPieces := findRE `\\.|(?:\{\{|\}\})|\{[A-Za-z_][A-Za-z0-9_]*(?::[a-z]+)?\}|[^\\\{]+|[\\\{]` $tok -1 -}}
+    {{- range $sp := $strPieces -}}
+      {{- if or (hasPrefix $sp `\`) (eq $sp "{{") (eq $sp "}}") -}}
+        {{- $cur = printf `%s<span class="se">%s</span>` $cur (htmlEscape $sp) -}}
+      {{- else if and (hasPrefix $sp "{") (hasSuffix $sp "}") -}}
+        {{- $inner := strings.TrimSuffix "}" (strings.TrimPrefix "{" $sp) -}}
+        {{- if strings.Contains $inner ":" -}}
+          {{- $kv := split $inner ":" -}}
+          {{- $cur = printf `%s<span class="si">{</span><span class="n">%s</span><span class="p">:</span><span class="kt">%s</span><span class="si">}</span>` $cur (htmlEscape (index $kv 0)) (htmlEscape (index $kv 1)) -}}
+        {{- else -}}
+          {{- $cur = printf `%s<span class="si">{</span><span class="n">%s</span><span class="si">}</span>` $cur (htmlEscape $inner) -}}
+        {{- end -}}
+      {{- else -}}
+        {{- $cur = printf `%s<span class="s2">%s</span>` $cur (htmlEscape $sp) -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $atLineStart = false -}}
+    {{- $prevNonSpace = $tok -}}
+
+  {{- else if hasPrefix $tok "'" -}}
+    {{- $cur = printf `%s<span class="sc">%s</span>` $cur (htmlEscape $tok) -}}
+    {{- $atLineStart = false -}}
+    {{- $prevNonSpace = $tok -}}
+
+  {{- else if hasPrefix $tok "@" -}}
+    {{- $cur = printf `%s<span class="nd">%s</span>` $cur (htmlEscape $tok) -}}
+    {{- $atLineStart = false -}}
+    {{- $prevNonSpace = $tok -}}
+
+  {{- else if findRE `^(?:0x[0-9A-Fa-f_]+|0b[01_]+|0o[0-7_]+|\d[\d_]*)$` $tok -}}
+    {{- $cur = printf `%s<span class="mi">%s</span>` $cur (htmlEscape $tok) -}}
+    {{- $atLineStart = false -}}
+    {{- $prevNonSpace = $tok -}}
+
+  {{- else if findRE `^[A-Za-z_][A-Za-z0-9_]*$` $tok -}}
+    {{- $cls := "n" -}}
+    {{- if and $atLineStart (in $itemKeywords $tok) -}}
+      {{- $cls = "k" -}}
+    {{- else if in $keywords $tok -}}
+      {{- $cls = "k" -}}
+    {{- else if in $wordOps $tok -}}
+      {{- $cls = "ow" -}}
+    {{- else if and (eq $prevNonSpace ":") (in $types $tok) -}}
+      {{- $cls = "kt" -}}
+    {{- else if in $langConsts $tok -}}
+      {{- $cls = "kc" -}}
+    {{- else if in $dirConsts $tok -}}
+      {{- $cls = "no" -}}
+    {{- else if or (eq $tok "input") (findRE `^_([1-9][0-9]*)?$` $tok) -}}
+      {{- $cls = "nb" -}}
+    {{- else if eq $nextTok "(" -}}
+      {{- $cls = "nf" -}}
+    {{- end -}}
+    {{- $cur = printf `%s<span class="%s">%s</span>` $cur $cls (htmlEscape $tok) -}}
+    {{- $atLineStart = false -}}
+    {{- $prevNonSpace = $tok -}}
+
+  {{- else if findRE `^(?:=>|\.\.<|\.\.|\?\?|\*\*|\+\+|<<|>>|\.(?:==|!=|<=|>=|<|>)|==|!=|<=|>=|[-+*/%<>=&|~])$` $tok -}}
+    {{- $cur = printf `%s<span class="o">%s</span>` $cur (htmlEscape $tok) -}}
+    {{- $atLineStart = false -}}
+    {{- $prevNonSpace = $tok -}}
+
+  {{- else if findRE `^[()\[\]{},.:]$` $tok -}}
+    {{- $cur = printf `%s<span class="p">%s</span>` $cur (htmlEscape $tok) -}}
+    {{- $atLineStart = false -}}
+    {{- $prevNonSpace = $tok -}}
+
+  {{- else if findRE `^[ \t]+$` $tok -}}
+    {{- $cur = printf `%s%s` $cur $tok -}}
+
+  {{- else -}}
+    {{- $cur = printf `%s%s` $cur (htmlEscape $tok) -}}
+    {{- $atLineStart = false -}}
+    {{- $prevNonSpace = $tok -}}
+  {{- end -}}
+{{- end -}}
+{{- $lines = $lines | append $cur -}}
+
+{{- if $linenos -}}
+{{- $lineCount := len $lines -}}
+{{- $numWidth := len (printf "%d" $lineCount) -}}
+{{- $numFmt := printf "%%%dd" $numWidth -}}
+
+<div class="highlight"><div class="chroma">
+<table class="lntable"><tr><td class="lntd">
+<pre tabindex="0" class="chroma"><code>{{- range $i, $_ := $lines -}}<span class="lnt">{{ printf $numFmt (add $i 1) }}
+</span>{{- end -}}</code></pre></td>
+<td class="lntd">
+<pre tabindex="0" class="chroma"><code class="language-tinsel" data-lang="tinsel">{{- range $line := $lines -}}<span class="line"><span class="cl">{{ $line | safeHTML }}
+</span></span>{{- end -}}</code></pre></td></tr></table>
+</div>
+</div>
+{{- else -}}
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-tinsel" data-lang="tinsel">{{- range $line := $lines -}}<span class="line"><span class="cl">{{ $line | safeHTML }}
+</span></span>{{- end -}}</code></pre></div>
+{{- end -}}

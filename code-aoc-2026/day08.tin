@@ -1,0 +1,18 @@
+day 2026.8
+
+"""
+Seed: {seed}
+Password start: {start:int}
+Password length: {length:int}""" = input.trim
+
+letter(p) when p < seed.len = seed[p]
+letter(p) = letter(2 * n - 2 - j)
+  where
+    q = p - seed.len
+    n = (isqrt(8 * q + 1) + 1) / 2
+    j = q - n * (n - 1) / 2
+
+password(at, len) = (at - 1 ..< at - 1 + len).map(letter).join
+
+part1 = password(start, length)
+part2 = password(start + 100_000_000_000_000, length)

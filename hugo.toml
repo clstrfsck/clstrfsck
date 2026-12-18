@@ -1,5 +1,5 @@
-baseurl = "/"
-languageCode = "en-us"
+baseurl = "https://clstrfsck.github.io/"
+locale = "en-uk"
 # Add it only if you keep the theme in the `themes` directory.
 # Remove it if you use the theme as a remote Hugo Module.
 theme = "terminal"
@@ -8,6 +8,12 @@ pagination.pagerSize = 5
 # Required for Chroma and the custom syntax highlighting.
 [markup.highlight]
   noClasses = false
+
+[markup.goldmark.extensions.passthrough]
+  enable = true
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block = [['\[', '\]'], ['$$', '$$']]
+    inline = [['\(', '\)'], ['$', '$']]
 
 [params]
   # dir name of your main content (default is `content/posts`).
@@ -73,7 +79,7 @@ pagination.pagerSize = 5
 
 [languages]
   [languages.en]
-    languageName = "English"
+    label = "English"
     title = "Clstrfsck"
 
     [languages.en.params]

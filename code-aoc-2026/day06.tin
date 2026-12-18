@@ -1,0 +1,21 @@
+day 2026.6
+
+nbrs = [(x, y) for "{a:int}-{rest}" in input.lines for b in rest.split(",").map(int)
+        for (x, y) in [(a, b), (b, a)]].group_by(.0, .1)
+corners = nbrs.keys.filter(nbrs[_].len == 2)
+max_coord = isqrt(nbrs.len) - 1
+d0 = bfs(corners[0], nbrs[_])
+d1 = bfs(corners.drop(1).first(d0[_] == max_coord), nbrs[_])
+
+part1 = nbrs.keys.first(d0[_] == d1[_] == max_coord)
+
+targets = [(1, (47, 30)), (2, (29, 59)), (3, (56, 35))]
+wanted = 2026
+
+part2 = (apply(xs), apply(ys)) / 2
+  where
+    skew(v) = [d0[v], d1[v], 1]
+    rows = targets.map((id, _) => skew(id))
+    xs = solve(rows, targets.map((_, at) => at.0 * 2))
+    ys = solve(rows, targets.map((_, at) => at.1 * 2))
+    apply(cs) = zip(cs, skew(wanted)).map(_1 * _2).sum

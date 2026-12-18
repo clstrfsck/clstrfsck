@@ -1,0 +1,22 @@
+day 2026.10
+
+regions = input.blocks.map(.grid)
+
+shelter_dists(board) = bfs_from(board.where('S'), p => board.nbrs4(p).filter(board[_] != '#'))
+
+moves(board) = [dists[robot] for robot in board.where('@')].sum
+  where
+    dists = shelter_dists(board)
+
+broadcasts(board) = furthest(start) + dijkstra(start, next, goal: furthest(_) == 0).0
+  where
+    dists = shelter_dists(board)
+    start = board.where('@').list
+    furthest(robots) = robots.map(dists[_]).max
+    move(robots, d) = robots.map(p => if board[p + d] == '#' then p else p + d)
+    next(robots) = [(moved, 1 + furthest(moved) - here) for d in DIRS4 let moved = move(robots, d)]
+      where
+        here = furthest(robots)
+
+part1 = regions.map(moves).product
+part2 = regions.map(broadcasts).product
