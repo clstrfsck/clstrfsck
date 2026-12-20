@@ -1,0 +1,99 @@
+/* Catppuccin Mocha syntax highlighting for Chroma & build-time Tinsel */
+
+/* PreWrapper */ .chroma { overflow: auto; }
+/* LineTableTD */ .chroma .lntd { width: auto; vertical-align: top; padding: 0; margin: 0; border: 0; }
+/* LineTableTDNumbers */ .chroma .lntd:first-child { width: 1%; }
+/* Custom */ .chroma .lntd code { display: grid; }
+/* LineTable */ .chroma .lntable { width: auto; min-width: 100%; border-spacing: 0; padding: 0; margin: 0; border: 0; }
+/* LineLink */ .chroma .lnlinks { outline: none; text-decoration: none; color: inherit; }
+/* LineHighlight */ .chroma .hl { background-color: var(--ctp-surface0) !important; }
+/* LineNumbersTable */ .chroma .lnt { color: var(--ctp-overlay0); white-space: pre; -webkit-user-select: none; user-select: none; padding: 0 10px; }
+/* LineNumbers */ .chroma .ln { color: var(--ctp-overlay0); white-space: pre; -webkit-user-select: none; user-select: none; margin-right: 0.8em; padding: 0 0.4em 0 0; }
+/* Line */ .chroma .line { display: flex; padding: 0 10px; }
+
+/* Error */ .chroma .err { color: var(--ctp-red); }
+
+/* Keywords */
+.chroma .k,
+.chroma .kd,
+.chroma .kn,
+.chroma .kp,
+.chroma .kr,
+.chroma .ow { color: var(--ctp-mauve); }
+.chroma .kc { color: var(--ctp-peach); }
+.chroma .kt { color: var(--ctp-yellow); }
+
+/* Names */
+.chroma .n,
+.chroma .nv,
+.chroma .vc,
+.chroma .vg,
+.chroma .vi,
+.chroma .vm,
+.chroma .nx,
+.chroma .py,
+.chroma .nl { color: var(--ctp-text); }
+.chroma .na { color: var(--ctp-blue); }
+.chroma .nb,
+.chroma .bp { color: var(--ctp-red); }
+.chroma .nc,
+.chroma .nn,
+.chroma .ne { color: var(--ctp-yellow); }
+.chroma .no { color: var(--ctp-peach); }
+.chroma .nd { color: var(--ctp-flamingo); }
+.chroma .nf,
+.chroma .fm { color: var(--ctp-blue); }
+.chroma .nt { color: var(--ctp-mauve); }
+.chroma .ni { color: var(--ctp-teal); }
+
+/* Strings */
+.chroma .s,
+.chroma .sa,
+.chroma .sb,
+.chroma .sc,
+.chroma .dl,
+.chroma .sd,
+.chroma .s2,
+.chroma .sh,
+.chroma .sx,
+.chroma .s1,
+.chroma .ss { color: var(--ctp-green); }
+.chroma .se,
+.chroma .si,
+.chroma .sr { color: var(--ctp-pink); }
+
+/* Numbers */
+.chroma .m,
+.chroma .mb,
+.chroma .mf,
+.chroma .mh,
+.chroma .mi,
+.chroma .il,
+.chroma .mo { color: var(--ctp-peach); }
+
+/* Operators & Punctuation */
+.chroma .o { color: var(--ctp-sky); }
+.chroma .p { color: var(--ctp-overlay2); }
+
+/* Comments */
+.chroma .c,
+.chroma .ch,
+.chroma .cm,
+.chroma .c1,
+.chroma .cs,
+.chroma .cp,
+.chroma .cpf {
+  color: var(--ctp-overlay2);
+  font-style: italic;
+}
+
+/* Generic / Diff */
+.chroma .gd { color: var(--ctp-red); }
+.chroma .gi { color: var(--ctp-green); }
+.chroma .ge { font-style: italic; }
+.chroma .gs { font-weight: bold; }
+.chroma .gh,
+.chroma .gu { color: var(--ctp-blue); font-weight: bold; }
+
+/* Language fixes */
+.chroma .language-php .cp { color: var(--ctp-text); }

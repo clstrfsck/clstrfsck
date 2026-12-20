@@ -1,7 +1,7 @@
 :root {
-  --background: #111714;
-  --foreground: #a4bda6;
-  --accent: #5fcb6a;
+  --background: #1e1e2e;
+  --foreground: #bac2de;
+  --accent: #b4befe;
   --font-size: 1.06rem;
   --line-height: 1.6;
   --radius: 0;
@@ -98,6 +98,40 @@ figure,
 video,
 table {
   margin: 25px 0;
+}
+
+.post-content h2 {
+  margin-top: 1.55em;
+  margin-bottom: 0.55em;
+}
+
+.post-content h3 {
+  margin-top: 1.3em;
+  margin-bottom: 0.45em;
+}
+
+.post-content h4,
+.post-content h5,
+.post-content h6 {
+  margin-top: 1.15em;
+  margin-bottom: 0.4em;
+}
+
+.post-content > div > h2:first-child,
+.post-content > h2:first-child {
+  margin-top: 0.5em;
+}
+
+.post-content h2 + *,
+.post-content h3 + *,
+.post-content h4 + *,
+.post-content h5 + *,
+.post-content h6 + * {
+  margin-top: 0;
+}
+
+.post-content h2 + h3 {
+  margin-top: 0.75em;
 }
 
 a {
@@ -470,7 +504,7 @@ blockquote.twitter-tweet::before {
 .container {
   display: flex;
   flex-direction: column;
-  padding: 40px;
+  padding: 16px 40px 40px;
   max-width: 1000px;
   min-height: 100vh;
   border-right: 1px solid color-mix(in srgb, var(--accent) 10%, transparent);
@@ -585,7 +619,7 @@ iframe[src*="youtube.com"] {
   }
 
   .container {
-    padding: 20px;
+    padding: 12px 20px 20px;
   }
 }
 
