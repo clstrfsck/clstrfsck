@@ -10,6 +10,9 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   margin: 0;
   padding: 0;
   font-family: var(--font-prose);
@@ -489,9 +492,10 @@ blockquote.twitter-tweet::before {
 .container {
   display: flex;
   flex-direction: column;
-  padding: 16px 40px 40px;
+  flex: 1;
+  width: 100%;
+  padding: 20px 40px 40px;
   max-width: 1000px;
-  min-height: 100vh;
   border-right: 1px solid color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
@@ -505,7 +509,6 @@ blockquote.twitter-tweet::before {
 }
 
 /* Centered 640px reading column with adaptive wide (up to 920px) code blocks and tables */
-.container:not(.full) .header,
 .container:not(.full) .footer,
 .container:not(.full) .up-navigation,
 .container:not(.full) .pagination,
@@ -600,7 +603,7 @@ iframe[src*="youtube.com"] {
 
 @media (max-width: 684px) {
   .container {
-    padding: 12px 20px 20px;
+    padding: 16px 20px 20px;
   }
 }
 
