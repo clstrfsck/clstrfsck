@@ -58,6 +58,31 @@
   font-weight: normal;
 }
 
+/* Higher specificity than theme menu.css, which Hugo loads after project assets/css/ */
+.header .navigation-menu {
+  margin: 0;
+  align-items: center;
+}
+
+.header .navigation-menu__inner {
+  align-items: center;
+}
+
+.header .navigation-menu__inner > li {
+  margin-bottom: 0;
+  line-height: 1.25;
+}
+
+.header .navigation-menu__inner a {
+  color: var(--ctp-subtext0);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.header .navigation-menu__inner a:hover {
+  color: var(--ctp-lavender);
+}
+
 @media (max-width: 684px) {
   .header {
     flex-direction: column;
