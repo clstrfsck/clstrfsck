@@ -1,12 +1,3 @@
-:root {
-  --background: #000800;
-  --foreground: #cfc;
-  --accent: lime;
-  --font-size: 1rem;
-  --line-height: 1.45em;
-  --radius: 0;
-}
-
 html {
   box-sizing: border-box;
 }
@@ -21,29 +12,56 @@ html {
 body {
   margin: 0;
   padding: 0;
-  font-family: "Fira Code", Monaco, Consolas, "Ubuntu Mono", monospace;
+  font-family: var(--font-prose);
   font-size: var(--font-size);
   line-height: var(--line-height);
   background-color: var(--background);
   color: var(--foreground);
   text-rendering: optimizelegibility;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   -webkit-overflow-scrolling: touch;
   text-size-adjust: 100%;
 }
 
+/* Keep terminal chrome in Fira Code */
+.header,
+.logo,
+.navigation-menu,
+.post-meta,
+.post-tags,
+.footer,
+.code-title,
+.copy-button,
+.pagination,
+.up-navigation,
+.collapsable-code__language,
+th {
+  font-family: var(--font-mono);
+}
+
+.post-meta,
+.post-tags,
+.up-navigation,
+.navigation-menu {
+  font-size: 0.95rem;
+}
+
 h1 {
   font-size: calc(var(--font-size) * 1.45);
+  line-height: 1.25;
   letter-spacing: 0;
 }
 
 h2 {
-  font-size: calc(var(--font-size) * 1.35);
+  font-size: calc(var(--font-size) * 1.3);
+  line-height: 1.3;
   letter-spacing: 0;
 }
 
 h3 {
   font-size: calc(var(--font-size) * 1.15);
+  line-height: 1.35;
   letter-spacing: 0;
 }
 
@@ -68,6 +86,40 @@ figure,
 video,
 table {
   margin: 25px 0;
+}
+
+.post-content h2 {
+  margin-top: 1.55em;
+  margin-bottom: 0.55em;
+}
+
+.post-content h3 {
+  margin-top: 1.3em;
+  margin-bottom: 0.45em;
+}
+
+.post-content h4,
+.post-content h5,
+.post-content h6 {
+  margin-top: 1.15em;
+  margin-bottom: 0.4em;
+}
+
+.post-content > div > h2:first-child,
+.post-content > h2:first-child {
+  margin-top: 0.5em;
+}
+
+.post-content h2 + *,
+.post-content h3 + *,
+.post-content h4 + *,
+.post-content h5 + *,
+.post-content h6 + * {
+  margin-top: 0;
+}
+
+.post-content h2 + h3 {
+  margin-top: 0.75em;
 }
 
 a {
@@ -263,10 +315,6 @@ ol ol {
   margin-top: 0;
 }
 
-li::marker {
-  color: var(--accent);
-}
-
 ul li,
 ol li {
   position: relative;
@@ -274,18 +322,13 @@ ol li {
 
 code,
 kbd {
-  font-family:
-    "Fira Code",
-    Monaco,
-    Consolas,
-    "Ubuntu Mono",
-    monospace !important;
+  font-family: var(--font-mono) !important;
   font-feature-settings: normal;
-  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  background: color-mix(in srgb, var(--ctp-surface0) 75%, transparent);
   border: 1px solid var(--code-border);
-  padding: 1px 2px;
-  margin: 0 0px;
-  font-size: calc(var(--font-size) * 0.95);
+  padding: 1px 4px;
+  margin: 0;
+  font-size: 0.88em;
 }
 
 kbd {
@@ -304,13 +347,14 @@ code code {
 
 pre {
   tab-size: 4;
-  background: color-mix(in srgb, var(--foreground) 5%, transparent) !important;
-  color: var(--foreground);
+  background: var(--ctp-mantle);
+  color: var(--ctp-text);
   padding: 20px 10px;
-  font-size: calc(var(--font-size) * 0.95) !important;
+  font-size: 0.88rem !important;
+  line-height: 1.45 !important;
   overflow: auto;
   border-radius: var(--radius);
-  border: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
+  border: 1px solid var(--ctp-surface0);
 }
 
 pre code {
@@ -318,6 +362,8 @@ pre code {
   margin: 0;
   padding: 0;
   border: none;
+  font-size: 0.88rem !important;
+  line-height: 1.45 !important;
 }
 
 sup {
@@ -376,13 +422,14 @@ table {
 table,
 th,
 td {
-  border: 2px solid var(--foreground);
+  border: 2px solid var(--ctp-surface1);
   padding: 10px;
 }
 
 th {
   border-style: solid;
-  color: var(--foreground);
+  background: var(--ctp-mantle);
+  color: var(--ctp-text);
   text-align: left;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -442,8 +489,8 @@ blockquote.twitter-tweet::before {
 .container {
   display: flex;
   flex-direction: column;
-  padding: 40px;
-  max-width: 864px;
+  padding: 16px 40px 40px;
+  max-width: 1000px;
   min-height: 100vh;
   border-right: 1px solid color-mix(in srgb, var(--accent) 10%, transparent);
 }
@@ -455,6 +502,58 @@ blockquote.twitter-tweet::before {
 
 .container.full {
   max-width: 100%;
+}
+
+/* Centered 640px reading column with adaptive wide (up to 920px) code blocks and tables */
+.container:not(.full) .header,
+.container:not(.full) .footer,
+.container:not(.full) .up-navigation,
+.container:not(.full) .pagination,
+.container:not(.full) .post-title,
+.container:not(.full) .post-meta,
+.container:not(.full) .post-tags,
+.container:not(.full) .post-cover,
+.container:not(.full) .table-of-contents,
+.container:not(.full) .posts .post,
+.container:not(.full) .index-content {
+  max-width: 640px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.container:not(.full) .post-content > div > :not(.highlight):not(pre):not(table):not(.collapsable-code),
+.container:not(.full) .post-content > :not(div):not(.highlight):not(pre):not(table):not(.collapsable-code) {
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.container:not(.full) .post-content > div > ul,
+.container:not(.full) .post-content > div > ol,
+.container:not(.full) .post-content > ul,
+.container:not(.full) .post-content > ol {
+  padding-left: 4ch;
+}
+
+.container:not(.full) .post-content > div > .highlight,
+.container:not(.full) .post-content > .highlight,
+.container:not(.full) .post-content > div > pre,
+.container:not(.full) .post-content > pre,
+.container:not(.full) .post-content > div > .collapsable-code,
+.container:not(.full) .post-content > .collapsable-code {
+  width: fit-content;
+  min-width: min(640px, 100%);
+  max-width: min(920px, 100%);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.container:not(.full) .post-content > div > table,
+.container:not(.full) .post-content > table {
+  max-width: min(920px, 100%);
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .content {
@@ -500,12 +599,8 @@ iframe[src*="youtube.com"] {
 }
 
 @media (max-width: 684px) {
-  :root {
-    --font-size: 0.95rem;
-  }
-
   .container {
-    padding: 20px;
+    padding: 12px 20px 20px;
   }
 }
 

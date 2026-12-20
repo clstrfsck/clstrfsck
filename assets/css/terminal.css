@@ -1,8 +1,99 @@
-:root {
-  --background: #000800;
-  --foreground: #cfc;
-  --accent: lime;
-  --font-size: 1rem;
-  --line-height: 1.45em;
+html:root {
+  /* Catppuccin Mocha palette */
+  --ctp-base: #1e1e2e;
+  --ctp-mantle: #181825;
+  --ctp-crust: #11111b;
+  --ctp-surface0: #313244;
+  --ctp-surface1: #45475a;
+  --ctp-overlay0: #6c7086;
+  --ctp-overlay1: #7f849c;
+  --ctp-overlay2: #9399b2;
+  --ctp-subtext0: #a6adc8;
+  --ctp-subtext1: #bac2de;
+  --ctp-text: #cdd6f4;
+  --ctp-lavender: #b4befe;
+  --ctp-blue: #89b4fa;
+  --ctp-sapphire: #74c7ec;
+  --ctp-sky: #89dceb;
+  --ctp-teal: #94e2d5;
+  --ctp-green: #a6e3a1;
+  --ctp-yellow: #f9e2af;
+  --ctp-peach: #fab387;
+  --ctp-maroon: #eba0ac;
+  --ctp-red: #f38ba8;
+  --ctp-mauve: #cba6f7;
+  --ctp-pink: #f5c2e7;
+  --ctp-flamingo: #f2cdcd;
+  --ctp-rosewater: #f5e0dc;
+
+  /* Theme tokens */
+  --background: var(--ctp-base);
+  --foreground: var(--ctp-subtext1);
+  --accent: var(--ctp-lavender);
+  --code-border: var(--ctp-surface1);
+  --comment: var(--ctp-overlay2);
+  --font-size: 1.06rem;
+  --line-height: 1.6;
   --radius: 0;
+  --font-mono: "Fira Code", Monaco, Consolas, "Ubuntu Mono", monospace;
+  --font-prose: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Semantic Catppuccin roles (Rosewater h1, Mauve h2/bullets, Lavender h3/links, Pink inline code).
+   Hugo loads theme-only CSS (code.css, menu.css, post.css) after project assets/css/,
+   so overrides below use slightly higher specificity than the bare theme selectors. */
+h1,
+.post .post-title,
+.post .post-title a {
+  color: var(--ctp-rosewater);
+}
+
+.post .post-title {
+  border-bottom: 1px dotted var(--ctp-overlay0);
+  padding-bottom: 12px;
+}
+
+.post .post-title::after {
+  display: none;
+}
+
+h2 {
+  color: var(--ctp-mauve);
+}
+
+h3 {
+  color: var(--ctp-lavender);
+}
+
+strong {
+  color: var(--ctp-text);
+}
+
+article.post ul li:not(:empty)::before,
+li::marker {
+  color: var(--ctp-mauve);
+}
+
+.post .post-meta {
+  color: var(--ctp-subtext0);
+}
+
+:not(pre) > code {
+  color: var(--ctp-pink);
+}
+
+body .highlight {
+  background: var(--ctp-mantle);
+  border-color: var(--ctp-surface0);
+}
+
+body pre.chroma,
+body pre code {
+  color: var(--ctp-text);
+}
+
+@media (max-width: 684px) {
+  html:root {
+    --font-size: 1rem;
+  }
 }

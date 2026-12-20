@@ -98,7 +98,7 @@ pagination.pagerSize = 5
       words = "words"
 
       [languages.en.params.logo]
-        logoText = "Clstrfsck"
+        logoText = "clstrfsck"
         logoHomeLink = "/"
 
       [languages.en.menu]

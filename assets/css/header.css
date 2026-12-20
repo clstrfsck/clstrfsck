@@ -1,0 +1,101 @@
+.header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  position: relative;
+  margin-bottom: 12px;
+}
+
+.header__inner {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header__logo {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 14px;
+}
+
+.header__logo::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: var(--ctp-surface1);
+}
+
+.header__logo a {
+  flex: 0 0 auto;
+  max-width: 100%;
+  text-decoration: none;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  background: var(--ctp-mantle);
+  color: var(--ctp-mauve);
+  border: 1px solid var(--ctp-surface1);
+  border-left: 3px solid var(--ctp-mauve);
+  font-weight: bold;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+  padding: 5px 10px;
+}
+
+.logo::before {
+  content: "$ ";
+  white-space: pre;
+  color: var(--ctp-overlay1);
+  font-weight: normal;
+}
+
+/* Higher specificity than theme menu.css, which Hugo loads after project assets/css/ */
+.header .navigation-menu {
+  margin: 0;
+  align-items: center;
+}
+
+.header .navigation-menu__inner {
+  align-items: center;
+}
+
+.header .navigation-menu__inner > li {
+  margin-bottom: 0;
+  line-height: 1.25;
+}
+
+.header .navigation-menu__inner a {
+  color: var(--ctp-subtext0);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.header .navigation-menu__inner a:hover {
+  color: var(--ctp-lavender);
+}
+
+@media (max-width: 684px) {
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .header__logo::after {
+    display: none;
+  }
+}
+
+@media print {
+  .header {
+    display: none;
+  }
+}
