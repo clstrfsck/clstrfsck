@@ -288,7 +288,7 @@ figure.right {
 
 figure img,
 figure video {
-  margin-bottom: 0;
+  margin: 0;
 }
 
 figure figcaption {

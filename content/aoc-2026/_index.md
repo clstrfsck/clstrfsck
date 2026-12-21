@@ -4,7 +4,7 @@ readingTime = false
 dateFormat = "\u0020"
 +++
 
-{{< image src="/images/tinsel-logo.png" alt="The Tinsel logo: a green letter T wrapped in silver tinsel" position="center" width="180" >}}
+{{< figure src="/images/tinsel-logo.png" alt="The Tinsel logo: a green letter T wrapped in silver tinsel" class="center" width="180" link="https://github.com/clstrfsck/tinsel" >}}
 
 For Advent of Code 2026, I took a different tack from [last year](../aoc-2025/):
 instead of using a different language for each day, I solved all twelve puzzles
