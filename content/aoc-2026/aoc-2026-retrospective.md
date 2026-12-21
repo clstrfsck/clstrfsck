@@ -11,7 +11,7 @@ language design.
 
 Overall, I'm really happy with how well Tinsel fit the 2026 problem set: all
 twelve of my solutions together came in at 253 lines, and half the year landed
-between 6 and 24 lines with almost no boilerplate.  At the same time, a few
+between 6 and 18 lines with almost no boilerplate.  At the same time, a few
 puzzles pushed directly against gaps in the frozen language and library.  Here
 are my notes on the friction points I hit, along with concrete ideas for
 addressing them in a future round of language work.
@@ -19,7 +19,7 @@ addressing them in a future round of language work.
 ## Where Tinsel felt smooth
 
 Before focusing on the rough edges, it's worth noting what worked effortlessly
-for across the 2026 puzzles:
+across the 2026 puzzles:
 
 - **Parsing was never an issue on any day, and was particularly clean on
   several:** No regular expression or dedicated parser function needed all
@@ -42,10 +42,10 @@ for across the 2026 puzzles:
   [Day 9](../aoc-2026-day-09/), [Day 10](../aoc-2026-day-10/), and
   [Day 12](../aoc-2026-day-12/) read almost like algebra (`cw(b - a)`,
   `2 * p + d`, `(at(a) + at(b)) / 2`, `(mid, mid) + side * mid`).
-- **Automatic memoization and arbitrary-precision integers** kept
-  [Day 7](../aoc-2026-day-07/) Part 1, [Day 8](../aoc-2026-day-08/), and
-  [Day 12](../aoc-2026-day-12/) concise and overflow-free without any manual
-  cache management.
+- **Automatic memoisation and arbitrary-precision integers** kept
+  [Day 7](../aoc-2026-day-07/) concise and overflow-free: Part 1's recursive
+  evaluation needed no manual cache management, and Part 2's fraction-free
+  elimination could let its coefficients grow without any overflow worries.
 - **Built-in `rangeset` and `iterate`** turned otherwise tricky interval and
   fixed-count iteration problems ([Day 5](../aoc-2026-day-05/),
   [Day 11](../aoc-2026-day-11/), [Day 12](../aoc-2026-day-12/)) into short
@@ -55,8 +55,8 @@ for across the 2026 puzzles:
 
 ### 1. Linear algebra beyond small integer systems (Days 6 and 7)
 
-This was easily the biggest source of friction and, frankly, annoyance  I ran
-into in 2026.
+This was easily the biggest source of friction and, frankly, annoyance that I
+ran into in 2026.
 
 - On [Day 6](../aoc-2026-day-06/), `solve(rows, rhs)` only returns exact integer
   solutions.  Because the 45°-skewed BFS distance basis has determinant 2, the
@@ -72,7 +72,8 @@ into in 2026.
 **What I'd change:**
 
 - Add first-class exact **rationals** (`rat`, which I already noted as a
-  possible non-breaking addition in `SPEC.md`), or let `solve` return rationals
+  possible non-breaking addition in
+  [`SPEC.md`](https://github.com/clstrfsck/tinsel/blob/main/SPEC.md)), or let `solve` return rationals
   when exact integer solutions do not exist.
 - Add a **sparse linear solver** accepting equations as `({var: coeff}, rhs)`
   pairs (with scalar or tuple `rhs`), optionally solving for a specific target
@@ -175,7 +176,8 @@ and three small frictions compounded there:
 - Look into an incremental propagation primitive (e.g. a worklist-driven
   fixpoint where learning a new fact only re-checks affected neighbours) for
   grid CSP puzzles, or a faster incremental union-find (`joins` is already on my
-  list in `reference/next-steps.md`).
+  list in
+  [`reference/next-steps.md`](https://github.com/clstrfsck/tinsel/blob/main/reference/next-steps.md)).
 
 ### 5. `rangeset` arithmetic and half-bounded clipping (Day 11)
 

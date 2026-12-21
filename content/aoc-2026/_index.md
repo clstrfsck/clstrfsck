@@ -20,7 +20,7 @@ To keep things reasonably honest, the language specification and compiler were
 frozen on 21 November 2026, ten days before Advent of Code began (with the last
 spec edit on 19 November and the final change to `src/` on 21 November).  Every
 feature idea that came up during December was deferred to
-`reference/next-steps.md`, so none of the 2026 puzzles had any language or
+[`reference/next-steps.md`](https://github.com/clstrfsck/tinsel/blob/main/reference/next-steps.md), so none of the 2026 puzzles had any language or
 library changes tailored to them.
 
 Here are the solutions:
