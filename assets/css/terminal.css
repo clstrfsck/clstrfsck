@@ -92,6 +92,12 @@ body pre code {
   color: var(--ctp-text);
 }
 
+@media (min-width: 1024px) {
+  html {
+    font-size: 115%;
+  }
+}
+
 @media (max-width: 684px) {
   html:root {
     --font-size: 1rem;
