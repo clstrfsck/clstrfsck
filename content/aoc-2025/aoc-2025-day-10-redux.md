@@ -1,5 +1,5 @@
 +++
-title = "Advent of Code 2025 Day 10 Redux— Kotlin"
+title = "Advent of Code 2025 Day 10 Redux: Kotlin"
 date = 2025-12-27T17:00:00+00:00
 weight = 2500
 +++

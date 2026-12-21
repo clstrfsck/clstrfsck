@@ -1,5 +1,5 @@
 +++
-title = "Advent of Code 2026 Retrospective— Tinsel Friction and Future Ideas"
+title = "Advent of Code 2026 Retrospective: Tinsel Friction and Future Ideas"
 date = 2026-12-18T05:00:00+00:00
 weight = 2600
 +++

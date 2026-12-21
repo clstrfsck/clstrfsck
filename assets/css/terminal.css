@@ -80,6 +80,40 @@ li::marker {
 
 :not(pre) > code {
   color: var(--ctp-pink);
+  border: none;
+  background: color-mix(in srgb, var(--ctp-surface0) 60%, transparent);
+  border-radius: 3px;
+  padding: 0.1em 0.2em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Code used as link text takes the link colour rather than inline-code pink */
+body a code {
+  color: inherit;
+}
+
+/* Lighter, offset underlines; solid on hover */
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* Same item spacing for loose (paragraph-wrapped) and tight lists */
+.post-content li > p,
+.post-content li > ul,
+.post-content li > ol {
+  margin-top: 0.4em;
+  margin-bottom: 0.4em;
+}
+
+.post-content li + li {
+  margin-top: 0.3em;
 }
 
 body .highlight {

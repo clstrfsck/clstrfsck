@@ -1,8 +1,7 @@
 .footer {
   padding: 40px 0;
   flex-grow: 0;
-  opacity: 0.85;
-  color: var(--ctp-overlay1);
+  color: var(--ctp-subtext0);
   font-size: 0.8rem;
 }
 

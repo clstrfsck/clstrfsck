@@ -25,18 +25,18 @@ library changes tailored to them.
 
 Here are the solutions:
 
-- [Day 1— Dusty Shed](aoc-2026-day-01/)
-- [Day 2— Fulminating Farmland](aoc-2026-day-02/)
-- [Day 3— Foggy Forest](aoc-2026-day-03/)
-- [Day 4— Perilous Pier](aoc-2026-day-04/)
-- [Day 5— Rhythmic Factory](aoc-2026-day-05/)
-- [Day 6— Obscured Airfield](aoc-2026-day-06/)
-- [Day 7— Lava Flows](aoc-2026-day-07/)
-- [Day 8— Word Pass](aoc-2026-day-08/)
-- [Day 9— Peaceful Parlor](aoc-2026-day-09/)
-- [Day 10— Icy Expanse](aoc-2026-day-10/)
-- [Day 11— Sprawling Warehouse](aoc-2026-day-11/)
-- [Day 12— Unfathomable Workshop](aoc-2026-day-12/)
+- [Day 1: Dusty Shed](aoc-2026-day-01/)
+- [Day 2: Fulminating Farmland](aoc-2026-day-02/)
+- [Day 3: Foggy Forest](aoc-2026-day-03/)
+- [Day 4: Perilous Pier](aoc-2026-day-04/)
+- [Day 5: Rhythmic Factory](aoc-2026-day-05/)
+- [Day 6: Obscured Airfield](aoc-2026-day-06/)
+- [Day 7: Lava Flows](aoc-2026-day-07/)
+- [Day 8: Word Pass](aoc-2026-day-08/)
+- [Day 9: Peaceful Parlor](aoc-2026-day-09/)
+- [Day 10: Icy Expanse](aoc-2026-day-10/)
+- [Day 11: Sprawling Warehouse](aoc-2026-day-11/)
+- [Day 12: Unfathomable Workshop](aoc-2026-day-12/)
 
 After finishing all twelve days on the frozen compiler, I also wrote up a short
 [retrospective](aoc-2026-retrospective/) looking at where Tinsel felt smooth,

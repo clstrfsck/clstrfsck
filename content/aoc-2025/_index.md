@@ -16,18 +16,18 @@ along with some inclusion of scientific computing languages.
 
 Here are the languages and solutions:
 
-- [Day 1— Nim](aoc-2025-day-01/)
-- [Day 2— Julia](aoc-2025-day-02/)
-- [Day 3— D](aoc-2025-day-03/)
-- [Day 4— Racket](aoc-2025-day-04/)
-- [Day 5— Crystal](aoc-2025-day-05/)
-- [Day 6— C++](aoc-2025-day-06/)
-- [Day 7— Lisp](aoc-2025-day-07/)
-- [Day 8— Go](aoc-2025-day-08/)
-- [Day 9— Python](aoc-2025-day-09/)
-- [Day 10— Rust](aoc-2025-day-10/)
-- [Day 11— Haskell](aoc-2025-day-11/)
-- [Day 12— Kotlin](aoc-2025-day-12/)
+- [Day 1: Nim](aoc-2025-day-01/)
+- [Day 2: Julia](aoc-2025-day-02/)
+- [Day 3: D](aoc-2025-day-03/)
+- [Day 4: Racket](aoc-2025-day-04/)
+- [Day 5: Crystal](aoc-2025-day-05/)
+- [Day 6: C++](aoc-2025-day-06/)
+- [Day 7: Lisp](aoc-2025-day-07/)
+- [Day 8: Go](aoc-2025-day-08/)
+- [Day 9: Python](aoc-2025-day-09/)
+- [Day 10: Rust](aoc-2025-day-10/)
+- [Day 11: Haskell](aoc-2025-day-11/)
+- [Day 12: Kotlin](aoc-2025-day-12/)
 
 I wasn’t fully happy with my original Day 10 solution, so I revisited it and
 crafted a new version based on a post in

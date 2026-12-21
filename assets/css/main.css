@@ -52,19 +52,19 @@ th {
 }
 
 h1 {
-  font-size: calc(var(--font-size) * 1.45);
+  font-size: calc(var(--font-size) * 1.6);
   line-height: 1.25;
   letter-spacing: 0;
 }
 
 h2 {
-  font-size: calc(var(--font-size) * 1.3);
+  font-size: calc(var(--font-size) * 1.35);
   line-height: 1.3;
   letter-spacing: 0;
 }
 
 h3 {
-  font-size: calc(var(--font-size) * 1.15);
+  font-size: calc(var(--font-size) * 1.1);
   line-height: 1.35;
   letter-spacing: 0;
 }
