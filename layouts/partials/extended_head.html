@@ -1,4 +1,14 @@
 <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | absURL }}">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem("theme");
+      if (saved === "latte" || saved === "mocha") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (e) {}
+  })();
+</script>
 {{- $noop := .WordCount -}}
 {{- if or (.Param "math") (.Store.Get "hasMath") -}}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" crossorigin="anonymous">

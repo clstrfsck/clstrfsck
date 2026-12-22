@@ -12,6 +12,29 @@
 {{ $bundle := slice $menu $cp | resources.Concat "bundle.js" | resources.Minify }}
 
 <script type="text/javascript" src="{{ $bundle.RelPermalink }}"></script>
+<script>
+  (function () {
+    var btn = document.getElementById("theme-toggle");
+    if (!btn) return;
+    function syncLabel() {
+      var isLatte = document.documentElement.getAttribute("data-theme") === "latte";
+      var label = isLatte
+        ? "Switch to Catppuccin Mocha (dark theme)"
+        : "Switch to Catppuccin Latte (light theme)";
+      btn.setAttribute("aria-label", label);
+      btn.setAttribute("title", label);
+    }
+    syncLabel();
+    btn.addEventListener("click", function () {
+      var next = document.documentElement.getAttribute("data-theme") === "latte" ? "mocha" : "latte";
+      document.documentElement.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch (e) {}
+      syncLabel();
+    });
+  })();
+</script>
 
 <!-- Extended footer section-->
 {{ partial "extended_footer.html" . }}
