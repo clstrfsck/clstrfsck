@@ -1,0 +1,271 @@
+/* Site changes on top of the Terminal theme's CSS.  This file is loaded from
+   extended_head.html, after all of the theme's stylesheets, so a plain selector
+   is enough to override a theme rule. */
+
+/* ---- Base typography ---- */
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 115%;
+  }
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: var(--font-prose);
+  font-weight: 450;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Keep terminal chrome in Fira Code */
+.header,
+.logo,
+.navigation-menu,
+.post-meta,
+.post-tags,
+.footer,
+.code-title,
+.copy-button,
+.pagination,
+.up-navigation,
+.collapsable-code__language,
+th {
+  font-family: var(--font-mono);
+}
+
+.up-navigation,
+.navigation-menu {
+  font-size: 0.95rem;
+}
+
+strong {
+  color: var(--ctp-text);
+}
+
+/* ---- Headings ---- */
+
+h1 {
+  font-size: calc(var(--font-size) * 1.6);
+  line-height: 1.25;
+}
+
+h2 {
+  line-height: 1.3;
+  color: var(--h2-color);
+}
+
+h3 {
+  font-size: calc(var(--font-size) * 1.1);
+  line-height: 1.35;
+  color: var(--h3-color);
+}
+
+h1,
+.post-title,
+.post-title a {
+  color: var(--title-color);
+}
+
+.post-title {
+  border-bottom: 1px dotted var(--ctp-overlay0);
+  padding-bottom: 12px;
+}
+
+.post-title::after {
+  display: none;
+}
+
+.post-meta {
+  color: var(--ctp-subtext0);
+}
+
+.post-content h2 {
+  margin-top: 1.55em;
+  margin-bottom: 0.55em;
+}
+
+.post-content h3 {
+  margin-top: 1.3em;
+  margin-bottom: 0.45em;
+}
+
+.post-content h4,
+.post-content h5,
+.post-content h6 {
+  margin-top: 1.15em;
+  margin-bottom: 0.4em;
+}
+
+.post-content > div > h2:first-child {
+  margin-top: 0.5em;
+}
+
+.post-content h2 + *,
+.post-content h3 + *,
+.post-content h4 + *,
+.post-content h5 + *,
+.post-content h6 + * {
+  margin-top: 0;
+}
+
+.post-content h2 + h3 {
+  margin-top: 0.75em;
+}
+
+/* ---- Links ---- */
+
+/* Lighter, offset underlines; solid on hover */
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---- Lists ---- */
+
+.post ul li:not(:empty)::before,
+li::marker {
+  color: var(--ctp-mauve);
+}
+
+/* Same item spacing for loose (paragraph-wrapped) and tight lists */
+.post-content li > p,
+.post-content li > ul,
+.post-content li > ol {
+  margin-top: 0.4em;
+  margin-bottom: 0.4em;
+}
+
+.post-content li + li {
+  margin-top: 0.3em;
+}
+
+/* ---- Code ---- */
+
+:not(pre) > code {
+  color: var(--inline-code-color);
+  background: color-mix(in srgb, var(--ctp-surface0) 60%, transparent);
+  border: none;
+  border-radius: 3px;
+  padding: 0.1em 0.2em;
+  margin: 0;
+  font-size: 0.88em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Code used as link text takes the link colour rather than the inline code colour */
+a code {
+  color: inherit;
+}
+
+.highlight {
+  background: var(--ctp-mantle);
+  border-color: var(--ctp-surface0);
+}
+
+/* The theme sets pre's background and font size with !important */
+pre {
+  background: var(--ctp-mantle) !important;
+  border-color: var(--ctp-surface0);
+  font-size: calc(var(--font-size) * 0.88) !important;
+  line-height: 1.45;
+}
+
+pre.chroma,
+pre code {
+  color: var(--ctp-text);
+}
+
+pre code {
+  font-size: inherit;
+}
+
+/* ---- Tables and figures ---- */
+
+table,
+th,
+td {
+  border-color: var(--ctp-surface1);
+}
+
+th {
+  background: var(--ctp-mantle);
+  color: var(--ctp-text);
+}
+
+figure img,
+figure video {
+  margin: 0;
+}
+
+/* ---- Page layout ---- */
+
+.container {
+  flex: 1;
+  width: 100%;
+  min-height: auto;
+  padding: 20px 40px 40px;
+  max-width: 62.5rem;
+}
+
+/* Centred 40rem reading column; code blocks and tables can widen to 57.5rem */
+.footer,
+.up-navigation,
+.pagination,
+.post-title,
+.post-meta,
+.post-tags,
+.post-cover,
+.table-of-contents,
+.posts .post {
+  max-width: 40rem;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.post-content > div > :not(.highlight):not(pre):not(table):not(.collapsable-code) {
+  max-width: 40rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.post-content > div > ul,
+.post-content > div > ol {
+  padding-left: 4ch;
+}
+
+.post-content > div > .highlight,
+.post-content > div > pre,
+.post-content > div > .collapsable-code {
+  width: fit-content;
+  min-width: min(40rem, 100%);
+  max-width: min(57.5rem, 100%);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.post-content > div > table {
+  max-width: min(57.5rem, 100%);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.footer {
+  opacity: 1;
+  color: var(--ctp-subtext0);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 684px) {
+  .container {
+    padding: 16px 20px 20px;
+  }
+}

@@ -1,4 +1,13 @@
 <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | absURL }}">
+{{- /* Site CSS loads here, after all of the theme's stylesheets, so it wins ties.
+       assets/css/ only holds full replacements for theme files (fonts, syntax). */}}
+{{- $site := slice -}}
+{{- range slice "site/palette.css" "site/main.css" "site/header.css" -}}
+  {{- $site = $site | append (resources.Get .) -}}
+{{- end -}}
+{{- with $site | resources.Concat "css/site.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .Permalink }}">
+{{- end }}
 <script>
   (function () {
     try {

@@ -1,4 +1,6 @@
-html:root {
+/* Catppuccin colours and theme tokens.  Mocha (dark) is the default; the
+   header toggle sets data-theme="latte" on <html> for the light theme. */
+:root {
   color-scheme: dark;
 
   /* Catppuccin Mocha palette (default) */
@@ -45,7 +47,7 @@ html:root {
   --font-prose: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-html:root[data-theme="latte"] {
+:root[data-theme="latte"] {
   color-scheme: light;
 
   /* Catppuccin Latte palette */
@@ -84,101 +86,8 @@ html:root[data-theme="latte"] {
   --inline-code-color: var(--ctp-red);
 }
 
-/* Semantic Catppuccin roles.
-   Hugo loads theme-only CSS (code.css, menu.css, post.css) after project assets/css/,
-   so overrides below use slightly higher specificity than the bare theme selectors. */
-h1,
-.post .post-title,
-.post .post-title a {
-  color: var(--title-color);
-}
-
-.post .post-title {
-  border-bottom: 1px dotted var(--ctp-overlay0);
-  padding-bottom: 12px;
-}
-
-.post .post-title::after {
-  display: none;
-}
-
-h2 {
-  color: var(--h2-color);
-}
-
-h3 {
-  color: var(--h3-color);
-}
-
-strong {
-  color: var(--ctp-text);
-}
-
-article.post ul li:not(:empty)::before,
-li::marker {
-  color: var(--ctp-mauve);
-}
-
-.post .post-meta {
-  color: var(--ctp-subtext0);
-}
-
-:not(pre) > code {
-  color: var(--inline-code-color);
-  border: none;
-  background: color-mix(in srgb, var(--ctp-surface0) 60%, transparent);
-  border-radius: 3px;
-  padding: 0.1em 0.2em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-
-/* Code used as link text takes the link colour rather than inline-code pink */
-body a code {
-  color: inherit;
-}
-
-/* Lighter, offset underlines; solid on hover */
-a {
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
-}
-
-a:hover {
-  text-decoration-color: currentColor;
-}
-
-/* Same item spacing for loose (paragraph-wrapped) and tight lists */
-.post-content li > p,
-.post-content li > ul,
-.post-content li > ol {
-  margin-top: 0.4em;
-  margin-bottom: 0.4em;
-}
-
-.post-content li + li {
-  margin-top: 0.3em;
-}
-
-body .highlight {
-  background: var(--ctp-mantle);
-  border-color: var(--ctp-surface0);
-}
-
-body pre.chroma,
-body pre code {
-  color: var(--ctp-text);
-}
-
-@media (min-width: 1024px) {
-  html {
-    font-size: 115%;
-  }
-}
-
 @media (max-width: 684px) {
-  html:root {
+  :root {
     --font-size: 1rem;
   }
 }

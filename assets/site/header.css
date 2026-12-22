@@ -1,15 +1,16 @@
+/* Full-width header bar; changes on top of the theme's header.css and menu.css */
+
 .header {
+  display: block;
   width: 100%;
   background: var(--ctp-mantle);
   border-top: 2px solid var(--ctp-mauve);
   border-bottom: 1px solid var(--ctp-surface1);
   padding: 12px 40px;
-  position: relative;
 }
 
 .header__bar {
   display: flex;
-  flex-direction: row;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -19,23 +20,17 @@
 }
 
 .header__inner {
-  display: flex;
   flex: 1;
-  align-items: center;
-  justify-content: space-between;
   gap: 16px;
 }
 
 .header__logo {
-  display: flex;
   flex: 0 0 auto;
   align-items: center;
 }
 
-.header__logo a {
-  flex: 0 0 auto;
-  max-width: 100%;
-  text-decoration: none;
+.header__logo::after {
+  content: none;
 }
 
 .header__controls {
@@ -45,18 +40,13 @@
 }
 
 .logo {
-  display: flex;
-  align-items: center;
-  text-decoration: none;
   background: var(--ctp-crust);
   color: var(--ctp-mauve);
   border: 1px solid var(--ctp-surface0);
   border-left: 3px solid var(--ctp-mauve);
-  font-weight: bold;
   font-size: 0.95rem;
   line-height: 1.25;
   letter-spacing: 0.02em;
-  padding: 5px 10px;
 }
 
 .logo::before {
@@ -66,32 +56,35 @@
   font-weight: normal;
 }
 
-/* Higher specificity than theme menu.css, which Hugo loads after project assets/css/ */
-.header .navigation-menu {
+/* ---- Desktop menu ---- */
+
+.navigation-menu {
   margin: 0;
   align-items: center;
 }
 
-.header .navigation-menu__inner {
+.navigation-menu__inner {
   align-items: center;
 }
 
-.header .navigation-menu__inner > li {
+.navigation-menu__inner > li {
   margin-bottom: 0;
   line-height: 1.25;
 }
 
-.header .navigation-menu__inner a {
+.navigation-menu__inner a {
   color: var(--ctp-subtext0);
   text-decoration: none;
   transition: color 0.15s ease;
 }
 
-.header .navigation-menu__inner a:hover {
+.navigation-menu__inner a:hover {
   color: var(--accent);
 }
 
-.header .theme-toggle {
+/* ---- Light/dark toggle ---- */
+
+.theme-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -104,21 +97,20 @@
   transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
 }
 
-.header .theme-toggle:hover {
+.theme-toggle:hover {
   color: var(--accent);
   border-color: var(--accent);
   background: var(--ctp-crust);
 }
 
-html:not([data-theme="latte"]) .theme-toggle__icon--moon {
-  display: none;
-}
-
+html:not([data-theme="latte"]) .theme-toggle__icon--moon,
 html[data-theme="latte"] .theme-toggle__icon--sun {
   display: none;
 }
 
-.header .menu--mobile .menu__trigger {
+/* ---- Mobile menu ---- */
+
+.menu--mobile .menu__trigger {
   color: var(--ctp-subtext0);
   border: 1px solid var(--ctp-surface1);
   background: var(--ctp-crust);
@@ -127,18 +119,20 @@ html[data-theme="latte"] .theme-toggle__icon--sun {
   font-size: 0.9rem;
 }
 
-.header .menu--mobile .menu__dropdown {
+.menu--mobile .menu__dropdown {
   background: var(--ctp-mantle);
   border: 1px solid var(--ctp-surface1);
   box-shadow: 0 8px 20px color-mix(in srgb, var(--ctp-crust) 70%, transparent);
 }
 
-.header .menu--mobile .menu__dropdown a {
+.menu--mobile .menu__dropdown a {
   color: var(--ctp-subtext0);
   text-decoration: none;
+  /* The theme's global word-break would otherwise split items mid-word */
+  white-space: nowrap;
 }
 
-.header .menu--mobile .menu__dropdown a:hover {
+.menu--mobile .menu__dropdown a:hover {
   color: var(--accent);
 }
 
@@ -151,13 +145,7 @@ html[data-theme="latte"] .theme-toggle__icon--sun {
     gap: 10px;
   }
 
-  .header .navigation-menu {
-    display: none;
-  }
-}
-
-@media print {
-  .header {
+  .navigation-menu {
     display: none;
   }
 }
