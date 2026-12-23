@@ -109,7 +109,7 @@ pagination.pagerSize = 5
         [[languages.en.menu.main]]
           identifier = "github"
           name = "Github"
-          url = "http://github.com/clstrfsck"
+          url = "https://github.com/clstrfsck"
 
 #[module]
   # In case you would like to make changes to the theme and keep it locally in you repository,
