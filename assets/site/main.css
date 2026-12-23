@@ -200,6 +200,12 @@ th {
   color: var(--ctp-text);
 }
 
+/* KaTeX defaults to 1.21em.  Its stylesheet loads after this one, so the extra
+   class is needed to win. */
+.post-content .katex {
+  font-size: 1.15em;
+}
+
 figure img,
 figure video {
   margin: 0;
